@@ -570,6 +570,7 @@ def main():
         )
         mlflow.log_metrics({"seconds_score": seconds} | method_metrics)
         out = Path("out") / f"scores-{run.info.run_id}.parquet"
+        out.parent.mkdir(exist_ok=True)
         pd.concat(
             {f"score_{name}": r[0].stack() for name, r in results.items()}, axis=1
         ).reset_index().to_parquet(out, index=False)
