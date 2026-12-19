@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "Does EK-FAC influence find fine-tuning data? A retraining check at GPT-2 scale"
+authors:
+  - given-names: AJ
+    family-names: Wong
+abstract: >-
+  An experiment design and code that test whether EK-FAC influence functions
+  (Grosse et al. 2023) identify a planted work in GPT-2's fine-tuning data, and
+  whether their scores agree with the subsampled influence measured by retraining with and
+  without that work. No results yet: see README.md.
+keywords:
+  - training data attribution
+  - influence functions
+  - EK-FAC
+  - GPT-2
