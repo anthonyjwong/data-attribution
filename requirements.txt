@@ -1,0 +1,16 @@
+torch==2.15.0
+transformers==5.24.1
+pyarrow==26.0.1
+scipy==1.18.1
+black==26.10.1
+ruff==0.17.6
+mlflow==3.18.1
+kronfluence==1.0.1
+accelerate==1.16.0
+einconv==0.1.0
+einops==0.8.2
+opt-einsum==3.4.0
+psutil==7.2.2
+torchvision==0.29.2
+spacy==3.8.21
+kazoo==2.11.0
