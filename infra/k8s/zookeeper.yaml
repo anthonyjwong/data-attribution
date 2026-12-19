@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zookeeper
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: zookeeper
+  template:
+    metadata:
+      labels:
+        app: zookeeper
+    spec:
+      nodeSelector:
+        cloud.google.com/gke-nodepool: server-pool
+      containers:
+      - name: zookeeper
+        image: zookeeper@sha256:0601c90128c8031369f926c6c8e65700434ab2b1bb25718f86636202ca23c5d6
+        env:
+        - name: ZOO_CFG_EXTRA
+          value: maxSessionTimeout=600000
+        - name: ZOO_ADMINSERVER_ENABLED
+          value: "false"
+        - name: SERVER_JVMFLAGS
+          value: -Xmx256m
+        ports:
+        - containerPort: 2181
+        readinessProbe:
+          tcpSocket:
+            port: 2181
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: zk
+spec:
+  selector:
+    app: zookeeper
+  ports:
+  - port: 2181
+    targetPort: 2181

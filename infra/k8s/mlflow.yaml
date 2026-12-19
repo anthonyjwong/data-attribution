@@ -1,0 +1,90 @@
+# disk settings
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: balanced-retain
+provisioner: pd.csi.storage.gke.io
+parameters:
+  type: pd-balanced
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+
+---
+
+# disk claim
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mlflow-data
+spec:
+  storageClassName: balanced-retain
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 100Gi
+
+---
+
+# mlflow server
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mlflow
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: mlflow
+  template:
+    metadata:
+      labels:
+        app: mlflow
+    spec:
+      nodeSelector:
+        cloud.google.com/gke-nodepool: server-pool
+      containers:
+      - name: mlflow
+        image: ghcr.io/mlflow/mlflow@sha256:1e80413dc811c16a74a67d32092e144cd45b76bfb4fbabee23ea0d454b180607  # v3.18.1
+        command: [mlflow, server]
+        args:
+        - --backend-store-uri=sqlite:////data/mlflow.db
+        - --artifacts-destination=/data/artifacts
+        - --host=0.0.0.0
+        - --port=5000
+        - --allowed-hosts=db:5000,localhost:5050
+        # uvicorn's default of 5 s broke port-forwards when a client reused a closing connection
+        - --uvicorn-opts=--timeout-keep-alive=120
+        ports:
+        - containerPort: 5000
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+        resources:
+          requests:
+            cpu: 500m
+            memory: 1Gi
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: mlflow-data
+          
+---
+
+# server address
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+spec:
+  selector:
+    app: mlflow
+  ports:
+  - port: 5000
+    targetPort: 5000
