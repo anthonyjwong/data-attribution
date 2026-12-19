@@ -1,0 +1,34 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: train-
+  labels:
+    app: train
+spec:
+  completions: ${COMPLETIONS}
+  parallelism: ${PARALLELISM}
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        app: train
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        cloud.google.com/gke-nodepool: train-pool
+      tolerations:
+      - key: dedicated
+        operator: Equal
+        value: train
+        effect: NoSchedule
+      containers:
+      - name: train
+        image: ${IMAGE}
+        command:
+        - sh
+        - -c
+        - exec ${COMMAND}
+        resources:
+          requests:
+            cpu: "1"
+            memory: 16Gi

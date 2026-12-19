@@ -1,0 +1,14 @@
+*
+!infra/
+infra/*
+!infra/Dockerfile
+!requirements.txt
+!src/
+!src/*.py
+src/util/
+**/__pycache__/
+!data/
+!data/wikitext-2-raw-v1/
+!data/wikitext-2-raw-v1/*.parquet
+!data/works.parquet
+!data/queries.parquet

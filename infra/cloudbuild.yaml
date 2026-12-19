@@ -1,0 +1,15 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --file
+      - infra/Dockerfile
+      - --build-arg
+      - CODE_COMMIT=${_CODE_COMMIT}
+      - --build-arg
+      - CODE_DIRTY=${_CODE_DIRTY}
+      - --tag
+      - us-central1-docker.pkg.dev/$PROJECT_ID/capstone/train:${_CODE_COMMIT}
+      - .
+images:
+  - us-central1-docker.pkg.dev/$PROJECT_ID/capstone/train:${_CODE_COMMIT}
