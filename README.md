@@ -5,6 +5,8 @@ EK-FAC influence (Grosse et al. 2023, [arXiv:2308.03296](https://arxiv.org/abs/2
 identify that work, does its score agree with the subsampled influence measured by
 retraining, and how far from verbatim does this hold?
 
+For a deep dive, see [REPORT.pdf](REPORT.pdf).
+
 ## Setup
 
 On every machine that will run tasks, in a Python 3.15 virtual environment (PyTorch's
