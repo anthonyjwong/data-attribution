@@ -9,8 +9,7 @@ For a deep dive, see [REPORT.pdf](REPORT.pdf).
 
 ## Setup
 
-On every machine that will run tasks, in a Python 3.15 virtual environment (PyTorch's
-CUDA build on a machine with an NVIDIA GPU):DF
+On every machine that will run tasks, with Python 3.15:
 
 ```sh
 pip install -r requirements.txt
